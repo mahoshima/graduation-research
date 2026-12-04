@@ -28,8 +28,25 @@ window.addEventListener("scroll", () => {
   const speed = deltaY / deltaTime;
   console.log("speed:", speed);  // ← speed の値を確認
 
+  // 条件3開始からの経過時間
+  const start =
+    Number(localStorage.getItem("condition3Start"));
+  
+  const elapsed =
+    Date.now() - start;
+  
+  // ページのどこまで到達したか
+  const pageHeight =
+    document.documentElement.scrollHeight;
+  
+  const currentPosition =
+    window.scrollY + window.innerHeight;
+  
+  console.log("elapsed:", elapsed);
+  console.log("position:", currentPosition / pageHeight);
+
   // baseline より速くスクロールしたら赤にする
-  if (speed > baseline) {
+  if (speed > baseline || (currentPosition > pageHeight * 0.8 && elapsed < 15 * 1000)) {
   // 強調発生
   highlightTriggered = true;
   // localStorageに保存
