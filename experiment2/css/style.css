@@ -36,7 +36,7 @@ html {
 }
 .main_caution_note {
      font-size: 15px;
-     padding-top: 12px;
+     padding-top: 14px;
 }
 .main_title {
      font-size: 24px;
@@ -48,7 +48,7 @@ html {
      line-height: 1.7;
 }
 .part {
-     margin-bottom: 5px;
+     margin-bottom: 16px;
 }
 .highlight {
      color: #D00000;
