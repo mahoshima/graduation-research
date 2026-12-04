@@ -46,7 +46,7 @@ window.addEventListener("scroll", () => {
   console.log("position:", currentPosition / pageHeight);
 
   // baseline より速くスクロールしたら赤にする
-  if (speed > baseline || (currentPosition > pageHeight * 0.8 && elapsed < 15 * 1000)) {
+  if (speed > baseline || (currentPosition > pageHeight * 0.7 && elapsed < 15 * 1000)) {
   // 強調発生
   highlightTriggered = true;
   // localStorageに保存
