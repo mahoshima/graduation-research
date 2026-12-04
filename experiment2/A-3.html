@@ -63,6 +63,9 @@
    <script>
       // 条件3開始時刻を記録
       localStorage.setItem("condition3Start", Date.now());
+
+      localStorage.setItem("highlightTriggered", "false");
+      localStorage.removeItem("highlightTriggerTime");
    </script>
    <script src="./js/dynamicHighlight.js"></script>
    
