@@ -1,6 +1,5 @@
 // Firebase SDK 読み込み（HTML側で CDN を読み込む前提）
 const firebaseConfig = {
-  // ここをfirebaseあとで差し替える！！！
   apiKey: "AIzaSyAdT49zjU6a27Ud5it1tnH9LubC50dYD6E",
   authDomain: "graduation-research-b7223.firebaseapp.com",
   projectId: "graduation-research-b7223",
