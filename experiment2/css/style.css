@@ -120,7 +120,7 @@ footer {
 
 .scroll-highlight {
   color: black;
-  transition: color 0.2s ease;
+  transition: color 0s ease;
 }
 
 .scroll-highlight.active {
