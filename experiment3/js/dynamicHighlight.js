@@ -72,7 +72,7 @@ function checkHighlight() {
     elapsed < 15000;
 
   // どちらかを満たせば発火
-  if (speedCondition || earlyArrival) {
+  if (earlyArrival) {
 
     const targets =
       document.querySelectorAll(".scroll-highlight");
