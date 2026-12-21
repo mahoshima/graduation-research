@@ -55,7 +55,7 @@ function checkHighlight() {
   const pageHeight =
     document.documentElement.scrollHeight * 0.5;
 
-  // 画面上端の位置
+  // 画面中央の位置
   const currentPosition =
     currentY + window.innerHeight * 0.5;
 
