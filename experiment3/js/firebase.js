@@ -77,7 +77,7 @@ function saveAndOpenForm() {
 
   // Googleフォームを開く
   window.open(
-    "https://forms.gle/ここにリンク",
+    "https://forms.gle/UTijoLz6dN3anKJ19",
     "_blank"
   );
 }
