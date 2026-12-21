@@ -1,35 +1,26 @@
 let baselineSpeed = 0;
-let lastY = null;
-let lastTime = null;
+let lastY = window.scrollY;
+let lastTime = performance.now();
 let finished = false;  // ← 追加：計測終了フラグ
+let validSamples = 0;
 
 window.addEventListener("scroll", () => {
   if (finished) return;  // ← 追加：finish後は計測しない
 
-  const now = Date.now();
+  const now = performance.now();
   const currentY = window.scrollY;
-
-  // 初回スクロール時に計測開始
-  if (lastY === null) {
-    lastY = currentY;
-    lastTime = now;
-    return;
-  }
 
   const deltaY = Math.abs(currentY - lastY);
   const deltaTime = now - lastTime;
 
-  // ページ移動時のスクロール（高速すぎる）を除外
   if (deltaTime < 5) {
-    lastY = currentY;
-    lastTime = now;
     return;
   }
 
-  // 人間のスクロールだけ記録
-  if (deltaTime > 0) {
-    const speed = deltaY / deltaTime;
-    baselineSpeed = Math.max(baselineSpeed, speed);
+  if (deltaTime > 0 && deltaY > 0) {
+  const speed = deltaY / deltaTime;
+  baselineSpeed = Math.max(baselineSpeed, speed);
+  validSamples++;
   }
 
   lastY = currentY;
@@ -46,7 +37,10 @@ function finishBaselineA() {
   localStorage.setItem("condition1Time", elapsed);
 
   // 条件1基準速度
-  localStorage.setItem("baselineSpeed", baselineSpeed);
+  localStorage.setItem(
+  "baselineSpeed",
+  validSamples > 0 ? String(baselineSpeed) : ""
+  );
   location.href = "A-2.html";
 }
 
@@ -60,6 +54,9 @@ function finishBaselineB() {
   localStorage.setItem("condition1Time", elapsed);
 
   // 条件1基準速度
-  localStorage.setItem("baselineSpeed", baselineSpeed);
+  localStorage.setItem(
+  "baselineSpeed",
+  validSamples > 0 ? String(baselineSpeed) : ""
+  );
   location.href = "B-2.html";
 }
