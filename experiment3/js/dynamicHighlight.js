@@ -63,7 +63,7 @@ function checkHighlight() {
   const speedCondition =
     baseline !== null &&
     deltaTime > 0 &&
-    deltaY > 300 &&
+    deltaY > 200 &&
     speed > baseline * 2;
 
   // B：ページ全体70%地点に13秒未満で到達
