@@ -62,17 +62,17 @@ function checkHighlight() {
   const speedCondition =
     baseline !== null &&
     deltaTime > 0 &&
-    deltaY > 0 &&
-    speed > baseline;
+    deltaY > 200 &&
+    speed > baseline * 1.5;
 
-  // B：ページ全体70%地点に15秒未満で到達
+  // B：ページ全体70%地点に12秒未満で到達
   const earlyArrival =
     currentPosition > pageHeight * 0.7 &&
     elapsed >= 0 &&
-    elapsed < 15000;
+    elapsed < 12000;
 
   // どちらかを満たせば発火
-  if (earlyArrival) {
+  if (speedCondition || earlyArrival) {
 
     const targets =
       document.querySelectorAll(".scroll-highlight");
