@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja" class="webp webp-alpha webp-animation webp-lossless">
+
+<head>
+   <title>卒業研究実験２</title>
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+   <!-- CSS -->
+   <link rel="stylesheet" type="text/css" href="./css/reset.css">
+   <link rel="stylesheet" type="text/css" href="./css/style.css">
+
+   <!-- font data -->
+   <link rel="preconnect" href="https://fonts.gstatic.com">
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500&family=Noto+Sans+JP:wght@700&family=Oswald:wght@700&display=swap">
+
+</head>
+
+
+<body>
+  
+   <header class="header">
+      <div class="header_inner">
+
+      </div>
+   </header>
+
+
+   <main class="main">
+      <div class="main_inner">
+
+         <div class="main_title">
+            なぜキーボードは今の配列なのか
+         </div>
+
+         <div class="main_detail">
+            <p>
+               　パソコンで文字を入力するとき、多くの人は<span class="highlight">QWERTY配列</span>と呼ばれるキーボードを利用している。しかし、よく見るとアルファベットはABC順に並んでいない。初めて見た人は、なぜもっと分かりやすい順番にしなかったのかと疑問に感じるだろう。
+            </p>
+            <p>
+               　この配列の起源は19世紀の<span class="highlight">タイプライター</span>にある。当時のタイプライターは、キーを押すと<span class="highlight">金属の棒が動いて紙に文字を打ち付ける仕組み</span>だった。ところが、よく使われる文字が近くに並んでいると金属の棒同士がぶつかり、機械が止まってしまうことがあった。そこで<span class="highlight">頻繁に使われる文字を意図的に離して配置</span>し、故障を減らす工夫としてQWERTY配列が考案されたのである。
+            </p>
+            <p>
+               　その後、技術の進歩によってキーが絡まる問題は解消された。しかし、<span class="highlight">既に世界中でQWERTY配列が普及していた</span>ため、別の配列へ移行することは容易ではなかった。学校教育や職場のパソコン、各種ソフトウェアもこの配列を前提として発展してきたからである。実際にはDvorak配列など、入力効率を重視した別の配列も提案されているが、利用者が新しい配列を学び直す負担は大きく、企業や教育機関も対応を変更しなければならないため、普及には至っていないのである。現在のキーボード配列は、最も合理的だから残ったというよりも、長い歴史の中で標準として定着した結果なのである。
+            </p>
+
+            <button id="button" onclick="goToA3()">次のページへ</button>
+         </div>
+      </div>
+   </main>
+
+
+   <footer class="footer">
+      <div class="footer_inner">
+
+         <div class="footer_list">
+            <p class="footer_item">
+               実験中はブラウザの戻るボタンの使用や途中離脱を行わないようお願いいたします。データが正しく記録されない場合があります。
+            </p>
+         </div>
+
+      </div>
+   </footer>
+   
+   <!-- js -->
+   <script src="./js/move.js"></script>
+   <script>
+      // 条件2開始時刻を記録
+      localStorage.setItem("condition2Start", Date.now());
+   </script>
+
+</body>
+</html>
