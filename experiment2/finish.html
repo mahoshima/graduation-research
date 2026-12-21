@@ -98,36 +98,6 @@
       document.getElementById("patternDisplay").textContent =
          "あなたの実験パターン：" + pattern;
    </script>
-   
-   <script>
-     const baselineSpeed = Number(localStorage.getItem("baselineSpeed"));
-   
-     document.getElementById("condition1Time").textContent =
-       "条件1滞在時間：" +
-       localStorage.getItem("condition1Time") +
-       " 秒";
-   
-     document.getElementById("condition2Time").textContent =
-       "条件2滞在時間：" +
-       localStorage.getItem("condition2Time") +
-       " 秒";
-   
-     document.getElementById("condition3Time").textContent =
-       "条件3滞在時間：" +
-       localStorage.getItem("condition3Time") +
-       " 秒";
-   </script>
-
-   <script>
-     document.getElementById("highlightTriggered").textContent =
-     "強調発生：" +
-     localStorage.getItem("highlightTriggered");
-   
-     document.getElementById("highlightTriggerTime").textContent =
-     "強調発生時刻：" +
-     localStorage.getItem("highlightTriggerTime") +
-     " 秒";
-   </script>
 
    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
