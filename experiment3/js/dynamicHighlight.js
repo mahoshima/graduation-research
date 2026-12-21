@@ -56,7 +56,8 @@ function checkHighlight() {
     document.documentElement.scrollHeight * 0.5;
 
   // 画面上端の位置
-  const currentPosition = currentY;
+  const currentPosition =
+    currentY + window.innerHeight * 0.5;
 
   // A：個人の基準速度を超えた場合
   const speedCondition =
@@ -65,11 +66,11 @@ function checkHighlight() {
     deltaY > 200 &&
     speed > baseline * 1.5;
 
-  // B：ページ全体70%地点に12秒未満で到達
+  // B：ページ全体70%地点に13秒未満で到達
   const earlyArrival =
     currentPosition > pageHeight * 0.7 &&
     elapsed >= 0 &&
-    elapsed < 12000;
+    elapsed < 13000;
 
   // どちらかを満たせば発火
   if (speedCondition || earlyArrival) {
