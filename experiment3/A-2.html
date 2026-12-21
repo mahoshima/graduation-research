@@ -63,10 +63,16 @@
    
    <!-- js -->
    <script src="./js/move.js"></script>
+   
    <script>
       // 条件2開始時刻を記録
       localStorage.setItem("condition2Start", Date.now());
+      // このページの強調記録を初期化
+      localStorage.setItem("highlightTriggered2", "false");
+      localStorage.removeItem("highlightTriggerTime2");
    </script>
+   
+   <script src="./js/dynamicHighlight.js"></script>
 
 </body>
 </html>
