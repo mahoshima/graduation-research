@@ -1,3 +1,13 @@
+// 現在のページを取得
+const page = document.body.dataset.page;
+
+// ページ番号の確認
+const validPages = ["2", "3", "4"];
+
+if (!validPages.includes(page)) {
+  console.error("動的強調ページの設定が不正です:", page);
+}
+
 // 条件1で記録した基準速度
 const savedBaseline = localStorage.getItem("baselineSpeed");
 
@@ -15,24 +25,23 @@ let lastTime = performance.now();
 // 一度でも強調されたか
 let isHighlighted = false;
 
-// 条件3の開始時刻
+// 現在のページの開始時刻
 const startTime = Number(
-  localStorage.getItem("condition3Start")
+  localStorage.getItem(`condition${page}Start`)
 );
 
 // 強調判定
 function checkHighlight() {
 
-  if (isHighlighted) return;
+  if (isHighlighted || !validPages.includes(page)) return;
 
   const now = performance.now();
   const currentY = window.scrollY;
 
-  // 前回からの移動距離と経過時間
   const deltaY = Math.abs(currentY - lastY);
   const deltaTime = now - lastTime;
 
-  // 速度計算
+  // スクロール速度
   let speed = 0;
 
   if (deltaTime > 0) {
@@ -57,7 +66,7 @@ function checkHighlight() {
     deltaY > 0 &&
     speed > baseline;
 
-  // B：70%地点に15秒未満で到達
+  // B：ページ全体70%地点に15秒未満で到達
   const earlyArrival =
     currentPosition > pageHeight * 0.7 &&
     elapsed >= 0 &&
@@ -77,18 +86,20 @@ function checkHighlight() {
 
       isHighlighted = true;
 
-      // 発火記録
+      // ページごとに発火結果を保存
       localStorage.setItem(
-        "highlightTriggered",
+        `highlightTriggered${page}`,
         "true"
       );
 
+      // 発火時刻を保存
       localStorage.setItem(
-        "highlightTriggerTime",
+        `highlightTriggerTime${page}`,
         String(Math.round(elapsed / 1000))
       );
 
       console.log("強調発生", {
+        page,
         speed,
         baseline,
         speedCondition,
@@ -99,7 +110,6 @@ function checkHighlight() {
   }
 
   // 次の計測に備えて更新
-  // 時間差0の場合は更新せず、次回の計測にまとめる
   if (deltaTime > 0) {
     lastY = currentY;
     lastTime = now;
