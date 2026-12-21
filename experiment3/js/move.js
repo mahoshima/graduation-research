@@ -1,11 +1,9 @@
+// 最初のページへ
 function goToA1() {
   window.location.href = "./A-1.html";
 }
 
-function goToB1() {
-  window.location.href = "./B-1.html";
-}
-
+// 条件2終了 → 条件3へ
 function goToA3() {
 
   const start = Number(
@@ -15,15 +13,13 @@ function goToA3() {
   const elapsed =
     Math.round((Date.now() - start) / 1000);
 
-  localStorage.setItem(
-    "condition2Time",
-    elapsed
-  );
-  
+  localStorage.setItem("condition2Time", elapsed);
+
   window.location.href = "./A-3.html";
 }
 
-function goToB3() {
+// 条件3終了 → 条件4へ
+function goToA4() {
 
   const start = Number(
     localStorage.getItem("condition3Start")
@@ -32,47 +28,22 @@ function goToB3() {
   const elapsed =
     Math.round((Date.now() - start) / 1000);
 
-  localStorage.setItem(
-    "condition3Time",
-    elapsed
-  );
-  
-  window.location.href = "./B-3.html";
+  localStorage.setItem("condition3Time", elapsed);
+
+  window.location.href = "./A-4.html";
 }
 
+// 条件4終了 → 終了ページへ
 function goTofinish() {
 
-  const pattern =
-    localStorage.getItem("experimentPattern");
+  const start = Number(
+    localStorage.getItem("condition4Start")
+  );
 
-  if (pattern === "A") {
+  const elapsed =
+    Math.round((Date.now() - start) / 1000);
 
-    const start = Number(
-      localStorage.getItem("condition3Start")
-    );
-
-    const elapsed =
-      Math.round((Date.now() - start) / 1000);
-
-    localStorage.setItem(
-      "condition3Time",
-      elapsed
-    );
-
-  } else {
-
-    const start = Number(
-      localStorage.getItem("condition2Start")
-    );
-
-    const elapsed =
-      Math.round((Date.now() - start) / 1000);
-
-    localStorage.setItem(
-      "condition2Time",
-      elapsed
-    );
-  }
+  localStorage.setItem("condition4Time", elapsed);
 
   window.location.href = "./finish.html";
 }
