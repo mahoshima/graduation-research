@@ -17,7 +17,7 @@ const db = firebase.firestore();
 // Firebaseへ保存
 function sendLog(data) {
 
-  db.collection("experiment2").add(data)
+  db.collection("experiment3").add(data)
 
     .then(() => {
       console.log("ログ送信完了");
@@ -50,24 +50,37 @@ function saveAndOpenForm() {
     
       condition3Time:
         localStorage.getItem("condition3Time"),
+
+      condition4Time:
+        localStorage.getItem("condition4Time"),
     
-      // 基準速度
+      // 条件1で測定した基準速度
       baselineCheck:
         String(localStorage.getItem("baselineSpeed")),
     
-      // 強調が発生したか
-      highlightTriggered:
-        String(localStorage.getItem("highlightTriggered")),
+      // 2ページ目：動的青文字(強調の発生があったか、ページを開いて何秒後か)
+      highlightTriggered2:
+        localStorage.getItem("highlightTriggered2"),
+      highlightTriggerTime2:
+        localStorage.getItem("highlightTriggerTime2"),
     
-      // 何秒後に強調が発生したか
-      triggerTimeTest:
-        String(localStorage.getItem("highlightTriggerTime")),
+      // 3ページ目：動的黄色マーカー
+      highlightTriggered3:
+        localStorage.getItem("highlightTriggered3"),
+      highlightTriggerTime3:
+        localStorage.getItem("highlightTriggerTime3"),
+    
+      // 4ページ目：動的囲み枠
+      highlightTriggered4:
+        localStorage.getItem("highlightTriggered4"),
+      highlightTriggerTime4:
+        localStorage.getItem("highlightTriggerTime4")
 
 });
 
   // Googleフォームを開く
   window.open(
-    "https://forms.gle/ooA1gB11op8LNPhe8",
+    "https://forms.gle/ここにリンク",
     "_blank"
   );
 }
