@@ -55,9 +55,8 @@ function checkHighlight() {
   const pageHeight =
     document.documentElement.scrollHeight * 0.5;
 
-  // 画面中央の位置
-  const currentPosition =
-    currentY + window.innerHeight;
+  // 画面上端の位置
+  const currentPosition = currentY;
 
   // A：個人の基準速度を超えた場合
   const speedCondition =
