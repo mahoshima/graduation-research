@@ -64,7 +64,7 @@ function checkHighlight() {
     baseline !== null &&
     deltaTime > 0 &&
     deltaY > 100 &&
-    speed > baseline * 1.5;
+    speed > baseline * 2;
 
   // B：ページ全体70%地点に13秒未満で到達
   const earlyArrival =
