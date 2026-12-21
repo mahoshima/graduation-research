@@ -44,13 +44,10 @@ function saveAndOpenForm() {
       // 滞在時間
       condition1Time:
         localStorage.getItem("condition1Time"),
-    
       condition2Time:
         localStorage.getItem("condition2Time"),
-    
       condition3Time:
         localStorage.getItem("condition3Time"),
-
       condition4Time:
         localStorage.getItem("condition4Time"),
     
