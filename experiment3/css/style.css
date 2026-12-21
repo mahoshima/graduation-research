@@ -106,11 +106,9 @@ button {
 .footer_item {
      font-size: 15px;
 }
-
 body {
      background-color: white;
 }
-
 footer {
      background-color: rgb(226, 226, 226);
 }
@@ -118,13 +116,17 @@ footer {
 
 
 
-.scroll-highlight {
-  color: black;
-  transition: color 0s ease;
+/* 2ページ目：動的青文字 */
+body[data-page="2"] .scroll-highlight.active {
+  color: #0057B8 !important;
 }
-
-.scroll-highlight.active {
-  color: #D00000 !important;
+/* 3ページ目：動的黄色マーカー */
+body[data-page="3"] .scroll-highlight.active {
+  background-color: #FFF2A8;
+}
+/* 4ページ目：動的囲み枠 */
+body[data-page="4"] .scroll-highlight.active {
+  outline: 2px solid #0057B8;
 }
 
 
