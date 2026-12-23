@@ -57,7 +57,7 @@ function checkHighlight() {
 
   // 画面上端から20%の位置
   const currentPosition =
-    currentY + window.innerHeight * 0.2;
+    currentY + window.innerHeight * 0.3;
 
   // A：個人の基準速度を超えた場合
   const speedCondition =
