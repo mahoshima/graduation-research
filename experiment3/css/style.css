@@ -125,7 +125,7 @@ body[data-page="3"] .scroll-highlight.active {
 }
 /* 4ページ目：動的囲み枠 */
 body[data-page="4"] .scroll-highlight.active {
-  outline: 2px solid #D00000;
+  outline: 2px solid #000000;
 }
 
 
