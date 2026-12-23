@@ -59,12 +59,12 @@ function checkHighlight() {
   const currentPosition =
     currentY + window.innerHeight * 0.25;
 
-  // A：個人の基準速度を超えた場合
+  // A：個人の基準速度の2倍を超えた場合
   const speedCondition =
     baseline !== null &&
     deltaTime > 0 &&
     deltaY > 0 &&
-    speed > baseline * 1.5;
+    speed > baseline * 2;
 
   // B：ページ全体70%地点に13秒未満で到達
   const earlyArrival =
@@ -73,7 +73,7 @@ function checkHighlight() {
     elapsed < 13000;
 
   // どちらかを満たせば発火
-  if (speedCondition) {
+  if (speedCondition || earlyArrival) {
 
     const targets =
       document.querySelectorAll(".scroll-highlight");
